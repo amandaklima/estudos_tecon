@@ -1,0 +1,104 @@
+**Biblioteca `os`**
+
+A biblioteca **`os`** (Operating System) permite que o Python **interaja com o sistema operacional**, fazendo coisas como:
+
+* Criar ou remover pastas
+* Manipular arquivos
+* Navegar entre diretórios
+* Descobrir o caminho atual
+* Verificar se algo existe
+
+---
+
+
+# "r"  → Read (leitura) — erro se o arquivo não existir
+# "w"  → Write (escrita) — cria novo arquivo (ou sobrescreve o existente)
+# "x"  → Create (criar) — cria novo arquivo, mas ERRO se já existir
+# "a"  → Append (acrescentar) — adiciona conteúdo ao final do arquivo
+# "r+" → Leitura e escrita (sem apagar o conteúdo)
+# "w+" → Escrita e leitura (apaga o conteúdo antes)
+# "a+" → Acrescenta e permite leitura também
+
+## 🧩 **Principais comandos**
+
+### 📁 Criar pastas
+
+```python
+import os
+
+os.mkdir("nova_pasta")  
+# Cria uma pasta chamada 'nova_pasta'
+```
+
+> ⚠️ Dá erro se a pasta já existir.
+
+Para criar **várias pastas ao mesmo tempo** (como `pasta1/pasta2`):
+
+```python
+os.makedirs("pasta1/pasta2", exist_ok=True)
+# Cria todas as pastas do caminho, e não dá erro se já existirem
+```
+
+---
+
+### ❌ Remover pastas
+
+```python
+os.rmdir("nova_pasta")
+# Remove uma pasta vazia
+```
+
+> ⚠️ Dá erro se a pasta **não estiver vazia**.
+
+Para remover **pasta com arquivos dentro**, é preciso usar o módulo **`shutil`**:
+
+```python
+import shutil
+
+shutil.rmtree("pasta_com_arquivos")
+```
+
+---
+
+### 🗑️ Remover arquivos
+
+```python
+os.remove("arquivo.txt")
+# Exclui um arquivo específico
+```
+
+> ⚠️ Se o arquivo não existir, gera erro.
+> Você pode verificar antes:
+
+```python
+if os.path.exists("arquivo.txt"):
+    os.remove("arquivo.txt")
+```
+
+---
+
+### 📍 Outros comandos úteis
+
+```python
+os.getcwd()     # Mostra o diretório atual
+os.listdir()    # Lista os arquivos e pastas dentro do diretório atual
+os.chdir("pasta")  # Muda o diretório atual
+```
+
+---
+
+### 🧠 **Resumo rápido:**
+
+| Comando                                 | Função                    | Observação               |
+| --------------------------------------- | ------------------------- | ------------------------ |
+| `os.mkdir("nome")`                      | Cria uma pasta            | Erro se já existir       |
+| `os.makedirs("caminho", exist_ok=True)` | Cria várias pastas        | Evita erro se já existir |
+| `os.remove("arquivo.txt")`              | Remove arquivo            | Erro se não existir      |
+| `os.rmdir("pasta")`                     | Remove pasta vazia        | Erro se tiver arquivos   |
+| `shutil.rmtree("pasta")`                | Remove pasta com arquivos | Usa módulo `shutil`      |
+| `os.getcwd()`                           | Mostra o diretório atual  | —                        |
+| `os.chdir("caminho")`                   | Muda o diretório atual    | —                        |
+
+---
+
+Quer que eu te monte um **exemplo prático** mostrando: criar uma pasta, criar um arquivo dentro dela, listar o conteúdo e depois remover tudo?
